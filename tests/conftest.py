@@ -20,3 +20,12 @@ def model32():
     import mlx.core as mx
     from microvllm.model import load_model
     return load_model(MODEL, mx.float32)
+
+
+BIG = glob.glob(str(pathlib.Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/*"))[0]
+
+@pytest.fixture(scope="session")
+def big32():
+    import mlx.core as mx
+    from microvllm.model import load_model
+    return load_model(BIG, mx.float32)
